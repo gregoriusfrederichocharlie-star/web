@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Up Coffee Shop</title>
+  
+  <style>
+    :root {
+      --bg-dark: #0E131F;
+      --surface-card: #1B2230;
+      --accent-amber: #E8A858;
+      --accent-green: #8FA382;
+      --text-light: #F6F4EE;
+      --text-muted: #A0AAB8;
+      --border-color: rgba(232, 168, 88, 0.25);
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --touch-min: 48px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: var(--font-family);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    figure.photo-container {
+      margin: 1.25rem 0;
+    }
+
+    figure.photo-container figcaption {
+      font-size: 0.8rem;
+      color: var(--accent-green);
+      font-style: italic;
+      text-align: center;
+      margin-top: 0.4rem;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    a {
+      color: var(--accent-amber);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--text-light);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem;
+      color: var(--accent-amber);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    section {
+      padding: 2.5rem 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(14, 19, 31, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      letter-spacing: 0.5px;
+    }
+
+    #mobile-menu-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--accent-amber);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    header nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: var(--surface-card);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    header nav.nav-open {
+      display: block;
+    }
+
+    header nav ul {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header nav ul li {
+      border-bottom: 1px solid rgba(232, 168, 88, 0.1);
+    }
+
+    header nav ul li a {
+      display: flex;
+      align-items: center;
+      min-height: var(--touch-min);
+      padding: 0.75rem 1.25rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    header nav ul li a:hover {
+      background-color: rgba(232, 168, 88, 0.1);
+      color: var(--accent-amber);
+    }
+
+    #hero {
+      text-align: center;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 2.5rem;
+      color: var(--accent-amber);
+      margin-bottom: 0.25rem;
+      letter-spacing: 1px;
+    }
+
+    .hero-content .tagline {
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-story, .commitments {
+      background-color: var(--surface-card);
+      padding: 1.25rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      border-left: 4px solid var(--accent-amber);
+    }
+
+    .menu-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--touch-min);
+      padding: 0.6rem 1rem;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex: 1 1 auto;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background-color: var(--accent-amber);
+      color: var(--bg-dark);
+      border-color: var(--accent-amber);
+    }
+
+    .menu-category {
+      margin-bottom: 2rem;
+    }
+
+    .menu-category ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .menu-category ul li {
+      background-color: var(--surface-card);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      line-height: 1.5;
+    }
+
+    .menu-category ul li strong {
+      color: var(--accent-amber);
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .store-rules {
+      background-color: var(--surface-card);
+      padding: 1.25rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .store-rules ul li {
+      margin-bottom: 0.75rem;
+      padding-left: 0.5rem;
+    }
+
+    .regular-events ol {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .regular-events ol li {
+      background-color: var(--surface-card);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .regular-events ol li p {
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    #transport-hours ul {
+      background-color: var(--surface-card);
+      padding: 1.25rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    #transport-hours ul li {
+      margin-bottom: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .map-container {
+      width: 100%;
+      max-width: 480px;
+      margin: 1.5rem auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .map-placeholder {
+      background-color: var(--surface-card);
+      border: 2px dashed var(--accent-amber);
+      border-radius: 12px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--text-light);
+    }
+
+    .map-placeholder .map-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .map-placeholder p {
+      margin: 0.4rem 0;
+      font-size: 0.95rem;
+    }
+
+    .map-placeholder strong {
+      color: var(--accent-amber);
+      font-size: 1.05rem;
+    }
+
+    .map-placeholder small {
+      display: block;
+      margin-top: 0.75rem;
+      color: var(--accent-green);
+      font-style: italic;
+      font-size: 0.8rem;
+    }
+
+    .policies h4, .qa dt {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-color);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      margin-bottom: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--touch-min);
+      font-size: 0.98rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .policies h4::after, .qa dt::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--accent-amber);
+      font-weight: bold;
+      margin-left: 0.5rem;
+    }
+
+    .policies h4.active::after, .qa dt.active::after {
+      content: "−";
+    }
+
+    .policies h4.active, .qa dt.active {
+      background-color: rgba(232, 168, 88, 0.15);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      background-color: rgba(27, 34, 48, 0.6);
+      border: 1px solid var(--border-color);
+      border-top: none;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      padding: 0 1rem;
+    }
+
+    .accordion-content ul, .accordion-content dd {
+      padding: 1rem 0;
+    }
+
+    .policies ul li {
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .qa dd {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    #back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      background-color: var(--accent-amber);
+      color: var(--bg-dark);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
+      z-index: 999;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    footer {
+      background-color: #080B13;
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    @media (min-width: 769px) {
+      #mobile-menu-toggle {
+        display: none;
+      }
+
+      header nav {
+        display: block;
+        position: static;
+        width: auto;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+
+      header nav ul {
+        flex-direction: row;
+        gap: 1.25rem;
+      }
+
+      header nav ul li {
+        border: none;
+      }
+
+      header nav ul li a {
+        min-height: auto;
+        padding: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="logo">The Up Coffee Shop</div>
+    <button id="mobile-menu-toggle" aria-label="Toggle navigation menu">☰</button>
+    <nav>
+      <ul>
+        <li><a href="#hero">Tagline</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Products & Pricing</a></li>
+        <li><a href="#store-events">Store & Events</a></li>
+        <li><a href="#transport-hours">Transport & Hours</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main>
+
+    <!-- Section 1: Brand Tagline -->
+    <section id="hero">
+      <div class="hero-content">
+        <h1>The Up</h1>
+        <p class="tagline">get up and get a cup</p>
+      </div>
+      <figure class="photo-container">
+        <img src="images/hero.png" alt="Nighttime citylight panoramic view from a 12th-floor glass window at The Up Coffee Shop" width="1280" height="720" loading="lazy">
+        <figcaption>AI-generated illustration / AI生成示意圖</figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 2: About Us -->
+    <section id="about">
+      <h2>About Us</h2>
+      
+      <article class="brand-story">
+        <h3>Brand Story</h3>
+        <p>The Up was born from a unique perspective of the city. Perched on a high floor away from the bustling streets below, our shop offers a breathtaking view where you can watch the entire citylight landscape unfold. We created this space to be a secret sanctuary where people can literally and figuratively "look up." Whether you are watching the sun set or the city wake up at night, The Up invites you to step above the noise, overlook the glowing skyline, and find your own moment of peace and inspiration</p>
+      </article>
+
+      <article class="commitments">
+        <h3>Features & Commitments</h3>
+        <p>The Up promises to be your comforting after-hours retreat. We commit to delivering honest warmth through our inviting atmosphere and a soothing cup of coffee, ensuring that our high-floor haven is always a comfortable place where you can chill up, connect, and unwind.</p>
+      </article>
+
+      <figure class="photo-container">
+        <img src="images/interior.png" alt="Cozy interior seating area facing floor-to-ceiling windows overlooking the city" width="1280" height="720" loading="lazy">
+        <figcaption>AI-generated illustration / AI生成示意圖</figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 3: Products & Pricing -->
+    <section id="products">
+      <h2>Products & Pricing</h2>
+
+      <div class="menu-filter-bar">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="drinks">Drinks</button>
+        <button class="filter-btn" data-filter="desserts">Desserts</button>
+        <button class="filter-btn" data-filter="caffeine-free">Caffeine-Free</button>
+      </div>
+
+      <figure class="photo-container">
+        <img src="images/latte.png" alt="Citylight Latte with delicate gradient latte art on a wooden table near a window" width="1280" height="720" loading="lazy">
+        <figcaption>AI-generated illustration / AI生成示意圖</figcaption>
+      </figure>
+
+      <article class="menu-category">
+        <h3>☕ Expanded Drinks Menu</h3>
+        <ul>
+          <li><strong>Citylight Latte</strong> | Price: NT$120 | Notes: 12oz, Hot/Iced, features beautiful gradient latte art, free oat milk substitute available.</li>
+          <li><strong>Midnight Filter Brew</strong> | Price: NT$130 | Notes: 10oz, Hot only, rotating single-origin beans with tasting notes of rich chocolate and dark berry.</li>
+          <li><strong>The Up Matcha</strong> | Price: NT$125 | Notes: 12oz, Hot/Iced, made with premium Shizuoka matcha powder, lightly sweetened.</li>
+          <li><strong>Skyline Fruit Tea</strong> | Price: NT$110 | Notes: 16oz, Iced only, caffeine-free blended herbal tea featuring fresh seasonal fruit slices.</li>
+          <li><strong>Overlook Americano</strong> | Price: NT$100 | Notes: 12oz, Hot/Iced, smooth house blend with a clean, nutty finish.</li>
+          <li><strong>Cloud Foam Sea Salt Caramel</strong> | Price: NT$130 | Notes: 12oz, Hot/Iced, topped with a thick layer of savory sea salt cold foam.</li>
+          <li><strong>Brown Sugar Milk Tea</strong> | Price: NT$115 | Notes: 16oz, Hot/Iced, rich Ceylon black tea base with house-made brown sugar syrup, non-coffee option.</li>
+        </ul>
+      </article>
+
+      <article class="menu-category">
+        <h3>🍰 Expanded Desserts Menu</h3>
+        <ul>
+          <li><strong>Cozy Earl Grey Chiffon</strong> | Price: NT$110 | Notes: 4-inch mini cake, baked fresh daily, topped with light handmade whipped cream.</li>
+          <li><strong>Fudge Brownie with Ice Cream</strong> | Price: NT$120 | Notes: Served warm, paired with a scoop of vanilla ice cream.</li>
+          <li><strong>Classic Lemon Tart</strong> | Price: NT$115 | Notes: 3-inch tart, refreshing and tangy lemon curd in a crisp, buttery pastry shell.</li>
+          <li><strong>Late-Night Tiramisu</strong> | Price: NT$130 | Notes: Individual glass serving, heavily infused with espresso and a hint of rum, dusted with dark cocoa powder.</li>
+          <li><strong>Basque Burnt Cheesecake</strong> | Price: NT$120 | Notes: Slice, rich and creamy interior with a perfectly caramelized top layer.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Section 4: Store & Events -->
+    <section id="store-events">
+      <h2>Store & Events</h2>
+
+      <article class="store-rules">
+        <h3>Store Features & Rules</h3>
+        <ul>
+          <li><strong>Photo rules:</strong> Photography is welcome at your table and designated view spots; no commercial/brand shoots without booking; do not block pathways or flash light at other tables after dark.</li>
+          <li><strong>Store rules:</strong> Minimum charge of one drink per person; 90-minute seating limit if there is a queue; outside food is strictly prohibited.</li>
+        </ul>
+      </article>
+
+      <article class="regular-events">
+        <h3>Regular events</h3>
+        <ol>
+          <li>
+            <h4>1. Acoustic Citylight Sessions (Live Unplugged Music)</h4>
+            <p><strong>Concept:</strong> A cozy, intimate night featuring local indie student artists or acoustic duos performing soft covers while the audience enjoys the night view.</p>
+            <p><strong>How it's held:</strong> Performers set up in a corner facing the glass windows. Ambient lights are dimmed lower than usual to make the citylights pop.</p>
+            <figure class="photo-container">
+              <img src="images/acoustic.png" alt="Acoustic music corner with a guitar set up facing floor-to-ceiling windows overlooking night citylights" width="1280" height="720" loading="lazy">
+              <figcaption>AI-generated illustration / AI生成示意圖</figcaption>
+            </figure>
+          </li>
+          <li>
+            <h4>2. Midnight Canvas: Neon Painting Night</h4>
+            <p><strong>Concept:</strong> A creative workshop where guests use glow-in-the-dark or neon acrylic paints to paint the Taichung skyline.</p>
+            <p><strong>How it's held:</strong> Shared long tables are set up with small tabletop easels. The cafe uses blacklights in the event area so the paintings glow in the dark, matching the nighttime city view.</p>
+          </li>
+          <li>
+            <h4>3. High-Floor Board Game & Social Mixer</h4>
+            <p><strong>Concept:</strong> A casual, inclusive icebreaker night for college students and young professionals to meet new friends over casual board games.</p>
+            <p><strong>How it's held:</strong> Specific group seating areas are designated for the event. Game hosts/staff facilitate quick, easy-to-learn party games to keep the atmosphere lively but relaxed.</p>
+          </li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- Section 5: Transport & Hours -->
+    <section id="transport-hours">
+      <h2>Transport & Hours</h2>
+      <ul>
+        <li><strong>Address:</strong> 12F, No. 88, Demo Road, Central District, Taichung City</li>
+        <li><strong>Phone:</strong> 04-0000-0000</li>
+        <li><strong>Social media account:</strong> @theup_coffee_demo</li>
+        <li><strong>Opening hours:</strong> Tuesday to Sunday 14:00 – 02:00 (Closed on Mondays)</li>
+        <li><strong>How to get there:</strong> Located near the Demo Train Station, a 5-minute walk away. Please note there is no dedicated car parking at the building; customers driving are advised to use the public parking lot on nearby Demo 2nd Street instead.</li>
+      </ul>
+
+      <div class="map-container">
+        <div class="map-placeholder">
+          <span class="map-icon">📍</span>
+          <p><strong>Interactive Map Placeholder</strong></p>
+          <p>12F, No. 88, Demo Road, Central District, Taichung City</p>
+          <small>(Demo address detected — Google Maps embed will load here upon confirmation of official address)</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: FAQ -->
+    <section id="faq">
+      <h2>FAQ</h2>
+
+      <article class="policies">
+        <h3>Policies</h3>
+
+        <h4>☕ Dine-In & Ordering Policies</h4>
+        <ul>
+          <li><strong>Minimum Charge:</strong> Every guest must order at least one drink from the menu; desserts or merchandise do not count toward the minimum charge.</li>
+          <li><strong>Seating Time Limits:</strong> A strict 90-minute time limit applies only when there is a queue or a waiting list; no time limits apply on quiet nights.</li>
+          <li><strong>Outside Food & Drinks:</strong> Outside food, snacks, or beverages from other stores are strictly prohibited to ensure a clean space for everyone.</li>
+          <li><strong>Order Modifications:</strong> Drink and dessert orders cannot be canceled or changed once preparation has begun.</li>
+        </ul>
+
+        <h4>💳 Payment & Transaction Policies</h4>
+        <ul>
+          <li><strong>Accepted Payments:</strong> Cash; Taiwan Pay; LINE Pay; Apple Pay; major Credit Cards (Visa, Mastercard); split billing for groups is allowed at the counter.</li>
+        </ul>
+
+        <h4>📸 Space & Media Policies</h4>
+        <ul>
+          <li><strong>Personal Photography:</strong> Photos and videos are welcome at your own table, but please do not use flash, block pathways, or disturb other guests.</li>
+          <li><strong>Commercial Filming:</strong> Brand shoots, commercial modeling, or streaming are strictly prohibited without a paid private booking.</li>
+        </ul>
+
+        <h4>🐾 Guest & Pet Policies</h4>
+        <ul>
+          <li><strong>Laptop / Study Use:</strong> Laptops are welcome, but please do not leave your seat unattended or block large tables during peak hours; power outlets are limited.</li>
+          <li><strong>Pet Policy:</strong> Pets are allowed only if they are kept inside a secure pet carrier or stroller, out of respect for other dine-in guests.</li>
+        </ul>
+
+        <h4>🛍️ Merchandise & Order Policies</h4>
+        <ul>
+          <li><strong>Fitting Room Use:</strong> Maximum of 2 garments per turn; 10-minute time limit during peak hours; please do not enter with open beverages.</li>
+          <li><strong>Returns & Exchanges:</strong> Dine-in items cannot be returned once prepared unless there is a quality defect; merchandise returns/exchanges are accepted within 7 days of purchase with original receipt if unused.</li>
+          <li><strong>Online-Order Shipping:</strong> 7-11 and FamilyMart convenience store pickup; standard home delivery across Taiwan. Processing time 2–3 business days; delivery 2–4 days after shipment.</li>
+        </ul>
+      </article>
+
+      <article class="qa">
+        <h3>Q&A</h3>
+        <dl>
+          <dt><strong>Q: Is there a minimum charge or time limit for dine-in guests?</strong></dt>
+          <dd>A: Yes. The minimum charge is one drink per person. There is a 90-minute seating limit if other customers are waiting in queue.</dd>
+
+          <dt><strong>Q: Am I allowed to take photos of the late-night city view?</strong></dt>
+          <dd>A: Photography is welcome at your table and view spots. Please do not block pathways, use flash after dark, or conduct commercial shoots without a booking.</dd>
+
+          <dt><strong>Q: Can I bring my own snacks to eat while enjoying the late-night view?</strong></dt>
+          <dd>A: Outside food is strictly prohibited in the café to maintain our clean and cozy seating space for all guests.</dd>
+
+          <dt><strong>Q: What is the lowest price for a drink if I just want to meet the minimum charge?</strong></dt>
+          <dd>A: Our most affordable drink is the Overlook Americano at NT$100, which completely fulfills the single-drink minimum charge policy.</dd>
+
+          <dt><strong>Q: Are there any non-coffee drink options available for late-night visits?</strong></dt>
+          <dd>A: Yes, we offer caffeine-free choices like the Skyline Fruit Tea for NT$110, or the comforting Brown Sugar Milk Tea for NT$115.</dd>
+        </dl>
+      </article>
+    </section>
+
+  </main>
+
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+
+  <footer>
+    <p>&copy; The Up Coffee Shop. All rights reserved.</p>
+    <p>12F, No. 88, Demo Road, Central District, Taichung City | Phone: 04-0000-0000 | @theup_coffee_demo</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      const navMenu = document.querySelector('header nav');
+      const navLinks = document.querySelectorAll('header nav ul li a');
+
+      if (mobileMenuToggle && navMenu) {
+        mobileMenuToggle.addEventListener('click', () => {
+          navMenu.classList.toggle('nav-open');
+          const isExpanded = navMenu.classList.contains('nav-open');
+          mobileMenuToggle.setAttribute('aria-expanded', isExpanded);
+        });
+
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            if (navMenu.classList.contains('nav-open')) {
+              navMenu.classList.remove('nav-open');
+              mobileMenuToggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        });
+      }
+
+      const policyHeaders = document.querySelectorAll('#faq .policies h4');
+      policyHeaders.forEach(header => {
+        header.classList.add('accordion-header');
+        const nextList = header.nextElementSibling;
+        if (nextList && nextList.tagName === 'UL') {
+          nextList.classList.add('accordion-content');
+          header.addEventListener('click', () => {
+            header.classList.toggle('active');
+            if (nextList.style.maxHeight) {
+              nextList.style.maxHeight = null;
+            } else {
+              nextList.style.maxHeight = nextList.scrollHeight + 'px';
+            }
+          });
+        }
+      });
+
+      const qaQuestions = document.querySelectorAll('#faq .qa dt');
+      qaQuestions.forEach(question => {
+        question.classList.add('accordion-header');
+        const answer = question.nextElementSibling;
+        if (answer && answer.tagName === 'DD') {
+          answer.classList.add('accordion-content');
+          question.addEventListener('click', () => {
+            question.classList.toggle('active');
+            if (answer.style.maxHeight) {
+              answer.style.maxHeight = null;
+            } else {
+              answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+          });
+        }
+      });
+
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const menuCategories = document.querySelectorAll('.menu-category');
+
+      if (filterButtons.length > 0) {
+        filterButtons.forEach(button => {
+          button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const filterValue = button.getAttribute('data-filter');
+
+            menuCategories.forEach(category => {
+              const categoryTitle = category.querySelector('h3').textContent.toLowerCase();
+              const listItems = category.querySelectorAll('li');
+
+              if (filterValue === 'all') {
+                category.style.display = 'block';
+                listItems.forEach(item => item.style.display = 'list-item');
+              } else if (filterValue === 'drinks') {
+                if (categoryTitle.includes('drinks')) {
+                  category.style.display = 'block';
+                  listItems.forEach(item => item.style.display = 'list-item');
+                } else {
+                  category.style.display = 'none';
+                }
+              } else if (filterValue === 'desserts') {
+                if (categoryTitle.includes('desserts')) {
+                  category.style.display = 'block';
+                  listItems.forEach(item => item.style.display = 'list-item');
+                } else {
+                  category.style.display = 'none';
+                }
+              } else if (filterValue === 'caffeine-free') {
+                category.style.display = 'block';
+                listItems.forEach(item => {
+                  const itemText = item.textContent.toLowerCase();
+                  if (itemText.includes('caffeine-free') || itemText.includes('non-coffee')) {
+                    item.style.display = 'list-item';
+                  } else {
+                    item.style.display = 'none';
+                  }
+                });
+              }
+            });
+          });
+        });
+      }
+
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+          } else {
+            backToTopBtn.classList.remove('show');
+          }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
